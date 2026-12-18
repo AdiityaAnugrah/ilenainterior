@@ -169,7 +169,7 @@ export default function NewOrderPage() {
   };
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-8">
       {/* Header */}
       <div className="flex items-center gap-4 mb-6">
         <Link href="/admin/orders" className="p-2 hover:bg-stone-100 rounded-lg transition-colors">

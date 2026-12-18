@@ -15,7 +15,7 @@ const LoginForm = dynamic(() => import('./LoginForm'), {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen bg-stone-50 flex items-center justify-center px-4">
+    <div className="min-h-[100svh] bg-stone-50 flex items-center justify-center px-4 py-6">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <Link href="/" className="font-display text-2xl font-bold text-stone-900 tracking-wide">
@@ -24,7 +24,7 @@ export default function LoginPage() {
           <p className="text-stone-500 text-sm mt-2">Masuk ke akun kamu</p>
         </div>
 
-        <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-8">
+        <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-5 sm:p-8">
           <LoginForm />
 
           <p className="text-center text-sm text-stone-500 mt-6">

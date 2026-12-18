@@ -43,7 +43,7 @@ function SheetHeader({ title, onClose }: { title: string; onClose: () => void })
         <button
           onClick={onClose}
           aria-label="Tutup"
-          className="p-1.5 -mr-1.5 rounded-lg text-stone-500 hover:bg-stone-100 transition-colors"
+          className="min-h-10 min-w-10 -mr-1.5 rounded-lg text-stone-500 hover:bg-stone-100 transition-colors flex items-center justify-center"
         >
           <X size={18} />
         </button>
@@ -92,7 +92,7 @@ export default function EditorLayout() {
         {viewMode === '2d' && !propsOpen && !catalogOpen && (
           <button
             onClick={() => setCatalogOpen(true)}
-            className="absolute right-4 bottom-4 z-20 flex items-center gap-1.5 bg-stone-800 text-white text-sm font-medium pl-3 pr-4 py-2.5 rounded-full shadow-lg active:scale-95 transition-transform"
+            className="absolute right-4 bottom-4 z-20 min-h-12 flex items-center gap-1.5 bg-stone-800 text-white text-sm font-medium pl-4 pr-5 py-3 rounded-full shadow-lg active:scale-95 transition-transform"
           >
             <Plus size={18} /> Furniture
           </button>
@@ -102,7 +102,7 @@ export default function EditorLayout() {
         {viewMode === '2d' && catalogOpen && (
           <div className="absolute inset-0 z-30 flex flex-col justify-end">
             <div className="absolute inset-0 bg-black/30" onClick={() => setCatalogOpen(false)} />
-            <div className="relative bg-white rounded-t-2xl shadow-2xl h-[72%] min-h-0 flex flex-col animate-slide-up overflow-hidden pb-safe">
+            <div className="relative bg-white rounded-t-2xl shadow-2xl h-[72dvh] max-h-[min(72dvh,620px)] min-h-0 flex flex-col animate-slide-up overflow-hidden pb-safe">
               <SheetHeader title="Katalog Furniture" onClose={() => setCatalogOpen(false)} />
               <div className="flex-1 min-h-0 flex overflow-hidden">
                 <CatalogPanel onDragStart={handleDragStart} onAddProduct={handleAddProduct} />
@@ -114,7 +114,7 @@ export default function EditorLayout() {
         {/* Bottom-sheet properti — muncul saat item dipilih */}
         {propsOpen && (
           <div className="absolute inset-x-0 bottom-0 z-20">
-            <div className="bg-white rounded-t-2xl shadow-2xl max-h-[60vh] min-h-0 flex flex-col animate-slide-up overflow-hidden pb-safe">
+            <div className="bg-white rounded-t-2xl shadow-2xl max-h-[60dvh] min-h-0 flex flex-col animate-slide-up overflow-hidden pb-safe">
               <SheetHeader title="Properti Furniture" onClose={() => setSelectedItem(null)} />
               <div className="flex-1 min-h-0 flex overflow-hidden">
                 <PropertiesPanel onNavigateToResult={() => setCurrentStep(4)} />

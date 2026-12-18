@@ -29,6 +29,8 @@
 body {
   background: #fafaf9;
   color: #1c1917;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 ::-webkit-scrollbar {

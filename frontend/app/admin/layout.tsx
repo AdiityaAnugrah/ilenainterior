@@ -55,17 +55,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <WebSocketProvider>
-      <div className="min-h-screen flex bg-stone-50">
+      <div className="min-h-screen flex flex-col md:flex-row bg-stone-50">
         {/* Sidebar */}
-        <aside className="w-56 shrink-0 bg-stone-900 flex flex-col">
-          <div className="p-5 border-b border-stone-800">
+        <aside className="w-full md:w-56 md:shrink-0 bg-stone-900 flex flex-col">
+          <div className="px-4 py-3 md:p-5 border-b border-stone-800">
             <Link href="/" className="font-display text-white font-semibold tracking-wide text-base">
               ILENA INTERIOR
             </Link>
             <p className="text-stone-500 text-xs mt-0.5">{user?.role === 'ads_analyst' ? 'Analis & Pengelola Iklan' : 'Admin Panel'}</p>
           </div>
 
-          <nav className="flex-1 p-3 space-y-1">
+          <nav className="flex md:flex-1 p-2 md:p-3 gap-1 overflow-x-auto no-scrollbar md:flex-col md:overflow-visible">
             {NAV.filter(item => canAccessAdminPath(user?.role, item.href)).map(({ href, label, icon: Icon }) => {
               const active = href === '/admin' ? pathname === href : pathname.startsWith(href);
               return (
@@ -73,7 +73,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   key={href}
                   href={href}
                   className={cn(
-                    'flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-all',
+                    'flex shrink-0 items-center gap-2.5 px-3 py-2.5 min-h-11 rounded-lg text-sm transition-all md:w-full',
                     active
                       ? 'bg-stone-700 text-white font-medium'
                       : 'text-stone-400 hover:bg-stone-800 hover:text-stone-200'
@@ -86,7 +86,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             })}
           </nav>
 
-          <div className="p-3 border-t border-stone-800">
+          <div className="hidden md:block p-3 border-t border-stone-800">
             <div className="flex items-center gap-2 px-3 py-2 mb-1">
               <div className="w-7 h-7 rounded-full bg-stone-700 flex items-center justify-center text-xs font-bold text-stone-300">
                 {user?.name?.[0]?.toUpperCase()}
@@ -108,8 +108,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         {/* Main */}
         <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
           {/* Top Bar with Notification Bell */}
-          <div className="bg-stone-900 border-b border-stone-800 px-6 py-3 flex items-center justify-end">
-            {user?.role === 'admin' && <NotificationBell />}
+          <div className="bg-stone-900 border-b border-stone-800 px-4 sm:px-6 py-3 flex items-center justify-between md:justify-end">
+            <span className="md:hidden text-xs text-stone-300 truncate">{user?.name}</span>
+            <div className="flex items-center gap-3">
+              {user?.role === 'admin' && <NotificationBell />}
+              <button
+                onClick={() => { logout(); router.push('/login'); }}
+                className="md:hidden min-h-10 px-3 rounded-lg text-xs text-stone-300 hover:bg-stone-800"
+              >
+                Keluar
+              </button>
+            </div>
           </div>
 
           {/* Main Content */}

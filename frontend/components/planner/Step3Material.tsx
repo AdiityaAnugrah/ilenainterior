@@ -189,7 +189,7 @@ export default function Step3Material() {
           {activeTab === 'dinding' && (
             <div>
               <p className="text-xs font-semibold text-stone-500 uppercase tracking-wide mb-3">Pilih Warna Dinding</p>
-              <div className="grid grid-cols-4 gap-2 mb-4">
+              <div className="grid grid-cols-4 gap-1.5 sm:gap-2 mb-4">
                 {WALL_COLORS.map((wc) => (
                   <button
                     key={wc.value}
@@ -238,7 +238,7 @@ export default function Step3Material() {
               {/* Tekstur / Wallpaper */}
               <div className="mt-5">
                 <p className="text-xs font-semibold text-stone-500 uppercase tracking-wide mb-3">Tekstur Dinding</p>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {WALL_TEXTURES.map((tx) => (
                     <button
                       key={tx.value}
@@ -263,7 +263,7 @@ export default function Step3Material() {
             <div>
               {/* Wall selector */}
               <p className="text-xs font-semibold text-stone-500 uppercase tracking-wide mb-2">Pilih Dinding</p>
-              <div className="grid grid-cols-4 gap-1.5 mb-4">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-4">
                 {WALL_SIDES.map((ws) => {
                   const hasWp = !!roomConfig.wallpapers?.[ws.key];
                   return (

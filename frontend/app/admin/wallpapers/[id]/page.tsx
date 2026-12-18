@@ -18,14 +18,14 @@ export default function EditWallpaperPage() {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
+      <div className="p-4 sm:p-8 flex items-center justify-center">
         <div className="w-6 h-6 border-2 border-stone-300 border-t-stone-700 rounded-full animate-spin" />
       </div>
     );
   }
 
   if (!wallpaper) {
-    return <div className="p-8 text-stone-500">Wallpaper tidak ditemukan.</div>;
+    return <div className="p-4 sm:p-8 text-stone-500">Wallpaper tidak ditemukan.</div>;
   }
 
   return <WallpaperForm mode="edit" initialData={wallpaper} />;

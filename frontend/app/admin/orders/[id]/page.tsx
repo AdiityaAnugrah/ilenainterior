@@ -184,7 +184,7 @@ export default function OrderDetailPage() {
 
   if (loading) {
     return (
-      <div className="p-8">
+      <div className="p-4 sm:p-8">
         <div className="animate-pulse">
           <div className="h-8 bg-stone-200 rounded w-64 mb-6" />
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -207,7 +207,7 @@ export default function OrderDetailPage() {
   const nextStatuses = validTransitions[order.status] || [];
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-8">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-4">

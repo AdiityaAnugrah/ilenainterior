@@ -235,7 +235,7 @@ export default function EditOrderPage() {
 
   if (loading) {
     return (
-      <div className="p-8">
+      <div className="p-4 sm:p-8">
         <div className="animate-pulse">
           <div className="h-8 bg-stone-200 rounded w-64 mb-6" />
           <div className="bg-white rounded-2xl border border-stone-100 p-6 h-96" />
@@ -245,7 +245,7 @@ export default function EditOrderPage() {
   }
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-8">
       {/* Header */}
       <div className="flex items-center gap-4 mb-6">
         <Link

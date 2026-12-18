@@ -229,7 +229,7 @@ export default function ProductsBulkUpdatePage() {
   const elapsed = startedAt ? Math.round((Date.now() - startedAt) / 1000) : 0;
 
   return (
-    <div className="p-8 max-w-6xl">
+    <div className="p-4 sm:p-8 max-w-6xl">
       <div className="flex items-center gap-3 mb-6">
         <Link href="/admin/products" className="p-2 rounded-lg hover:bg-stone-100 text-stone-500 transition-colors">
           <ArrowLeft size={18} />

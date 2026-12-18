@@ -61,7 +61,7 @@ export default function ProductDetailPage() {
     <div className="min-h-screen bg-stone-50">
       {/* Navbar */}
       <nav className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-stone-100">
-        <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-14 flex items-center justify-between gap-3">
           <Link href="/" className="font-display text-lg font-semibold text-stone-900 tracking-wide">
             ILENA INTERIOR
           </Link>
@@ -76,9 +76,9 @@ export default function ProductDetailPage() {
         </div>
       </nav>
 
-      <div className="max-w-7xl mx-auto px-6 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-sm text-stone-400 mb-6">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-stone-400 mb-5 sm:mb-6">
           <Link href="/" className="hover:text-stone-600 transition-colors">Beranda</Link>
           <span>/</span>
           <Link href="/catalog" className="hover:text-stone-600 transition-colors">Katalog</Link>
@@ -88,7 +88,7 @@ export default function ProductDetailPage() {
           <span className="text-stone-700 font-medium">{product.name}</span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">
           {/* Image */}
           <div className="space-y-3">
             <div className="relative aspect-square rounded-2xl overflow-hidden bg-stone-100">

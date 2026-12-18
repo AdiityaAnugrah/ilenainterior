@@ -65,11 +65,11 @@ export default function CatalogPage() {
     <div className="min-h-screen bg-stone-50">
       {/* Navbar */}
       <nav className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-stone-100">
-        <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-14 py-2 flex flex-wrap items-center justify-between gap-3">
           <Link href="/" className="font-display text-lg font-semibold text-stone-900 tracking-wide whitespace-nowrap">
             ILENA INTERIOR
           </Link>
-          <div className="relative flex-1 max-w-md">
+          <div className="relative order-3 md:order-none w-full md:w-auto md:flex-1 md:max-w-md">
             <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
             <input
               value={search}
@@ -83,11 +83,11 @@ export default function CatalogPage() {
               </button>
             )}
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="text-sm border border-stone-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:border-stone-400"
+              className="max-w-[120px] sm:max-w-none text-xs sm:text-sm border border-stone-200 rounded-lg px-2 sm:px-3 py-2 bg-white focus:outline-none focus:border-stone-400"
             >
               <option value="created_at">Terbaru</option>
               <option value="price">Harga: Terendah</option>
@@ -95,7 +95,7 @@ export default function CatalogPage() {
             </select>
             <Link
               href="/planner"
-              className="bg-stone-800 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-stone-700 transition-colors whitespace-nowrap flex items-center gap-1.5"
+              className="bg-stone-800 text-white text-xs sm:text-sm font-medium px-3 sm:px-4 py-2.5 rounded-lg hover:bg-stone-700 transition-colors whitespace-nowrap flex items-center gap-1.5"
             >
               Mulai Desain <ArrowRight size={14} />
             </Link>
@@ -103,20 +103,20 @@ export default function CatalogPage() {
         </div>
       </nav>
 
-      <div className="max-w-7xl mx-auto px-6 py-6 flex gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex flex-col md:flex-row gap-4 sm:gap-6">
         {/* Sidebar filter */}
-        <aside className="w-48 flex-shrink-0">
-          <div className="bg-white rounded-xl border border-stone-100 p-4 sticky top-20">
+        <aside className="w-full md:w-48 md:flex-shrink-0">
+          <div className="bg-white rounded-xl border border-stone-100 p-3 sm:p-4 md:sticky md:top-20">
             <h3 className="text-sm font-semibold text-stone-700 mb-3 flex items-center gap-2">
               <SlidersHorizontal size={14} /> Filter
             </h3>
-            <div className="flex flex-col gap-1">
+            <div className="flex md:flex-col gap-1 overflow-x-auto no-scrollbar -mx-1 px-1 pb-1">
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat.value}
                   onClick={() => { setCategory(cat.value); setPage(1); }}
                   className={cn(
-                    'text-left px-3 py-2 rounded-lg text-sm transition-all',
+                    'text-left px-3 py-2.5 rounded-lg text-sm transition-all whitespace-nowrap shrink-0 min-h-11',
                     category === cat.value
                       ? 'bg-stone-800 text-white font-medium'
                       : 'text-stone-600 hover:bg-stone-100'
@@ -157,7 +157,7 @@ export default function CatalogPage() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
                 {products.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}

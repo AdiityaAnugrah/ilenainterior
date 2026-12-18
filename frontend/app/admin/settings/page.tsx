@@ -86,14 +86,14 @@ export default function AdminSettingsPage() {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
+      <div className="p-4 sm:p-8 flex items-center justify-center">
         <div className="w-6 h-6 border-2 border-stone-300 border-t-stone-700 rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="p-8 max-w-3xl">
+    <div className="p-4 sm:p-8 max-w-3xl">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-stone-900">Pengaturan</h1>
         <p className="text-stone-500 text-sm mt-1">Konfigurasi umum aplikasi, WhatsApp, dan tracking iklan</p>

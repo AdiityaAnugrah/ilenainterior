@@ -92,7 +92,7 @@ export default function ProjectsPage() {
     <div className="min-h-screen bg-stone-50">
       {/* Navbar */}
       <nav className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-stone-100">
-        <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 min-h-14 flex items-center justify-between gap-3">
           <Link href="/" className="font-display text-lg font-semibold text-stone-900 tracking-wide">
             ILENA INTERIOR
           </Link>
@@ -102,15 +102,15 @@ export default function ProjectsPage() {
         </div>
       </nav>
 
-      <div className="max-w-5xl mx-auto px-6 py-8">
-        <div className="flex items-center justify-between mb-6">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
-            <h1 className="text-2xl font-bold text-stone-900">Proyek Saya</h1>
+            <h1 className="text-xl sm:text-2xl font-bold text-stone-900">Proyek Saya</h1>
             <p className="text-stone-500 text-sm mt-0.5">{projects.length} proyek tersimpan</p>
           </div>
           <Link
             href="/planner"
-            className="flex items-center gap-2 bg-stone-800 text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-stone-700 transition-colors"
+            className="flex items-center justify-center gap-2 bg-stone-800 text-white px-3 sm:px-4 py-2.5 min-h-11 rounded-xl text-sm font-medium hover:bg-stone-700 transition-colors"
           >
             <Plus size={15} /> Proyek Baru
           </Link>

@@ -65,7 +65,7 @@ const NotificationDropdown: React.FC<NotificationDropdownProps> = ({ onClose }) 
   };
 
   return (
-    <div className="absolute right-0 mt-2 w-96 bg-white rounded-lg shadow-xl border border-stone-200 z-50">
+    <div className="absolute right-0 mt-2 w-[min(24rem,calc(100vw-2rem))] max-h-[min(80dvh,36rem)] overflow-y-auto bg-white rounded-lg shadow-xl border border-stone-200 z-50">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-stone-200">
         <h3 className="text-sm font-semibold text-stone-900">Notifications</h3>

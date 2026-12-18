@@ -125,7 +125,7 @@ export default function AdminOrdersPage() {
   };
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-8">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
@@ -214,7 +214,7 @@ export default function AdminOrdersPage() {
       {/* Table */}
       <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full min-w-[760px] text-sm">
             <thead className="bg-stone-50 border-b border-stone-100">
               <tr>
                 <th className="text-left px-5 py-3.5 text-xs font-semibold text-stone-500 uppercase tracking-wide">

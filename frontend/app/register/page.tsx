@@ -30,7 +30,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-stone-50 flex items-center justify-center px-4">
+    <div className="min-h-[100svh] bg-stone-50 flex items-center justify-center px-4 py-6">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <Link href="/" className="font-display text-2xl font-bold text-stone-900 tracking-wide">
@@ -39,7 +39,7 @@ export default function RegisterPage() {
           <p className="text-stone-500 text-sm mt-2">Buat akun gratis</p>
         </div>
 
-        <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-8">
+        <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-5 sm:p-8">
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <Input
               label="Nama Lengkap"
