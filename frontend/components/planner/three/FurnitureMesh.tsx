@@ -2,7 +2,7 @@
 import React, { useRef, useState, useEffect, useMemo, Suspense, Component, ReactNode, memo } from 'react';
 import { Html, useTexture } from '@react-three/drei';
 import { LazyTransformControls, preloadTransformControls } from './LazyControls';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { PlacedItem, useEditorStore } from '@/store/editorStore';
 import { formatPrice } from '@/lib/utils';
@@ -973,6 +973,7 @@ const FurnitureMesh = memo(function FurnitureMesh({
   onDragStart,
   onDragEnd,
 }: FurnitureMeshProps) {
+  const canvasSize = useThree((state) => state.size);
   const { selectedItemId, setSelectedItem, updateItem, roomConfig } = useEditorStore();
   const [hovered,    setHovered]    = useState(false);
   const [isDragging, setIsDragging] = useState(false);
@@ -1147,6 +1148,7 @@ const FurnitureMesh = memo(function FurnitureMesh({
           }}
           object={groupObject}
           mode={transformMode}
+          size={canvasSize.width <= 768 ? 1.6 : 1}
           showX={transformMode === 'translate'}
           showY={true}
           showZ={transformMode === 'translate'}

@@ -14,7 +14,7 @@ export default function PropertiesPanel({ onNavigateToResult }: PropertiesPanelP
   const selected = items.find((i) => i.id === selectedItemId);
 
   return (
-    <div className="w-full md:w-72 h-full flex-shrink-0 bg-white md:border-l border-stone-200 flex flex-col overflow-y-auto">
+    <div className="w-full md:w-72 h-full min-h-0 flex-shrink-0 bg-white md:border-l border-stone-200 flex flex-col overflow-y-auto overscroll-contain">
       {selected ? (
         <>
           {/* Item info */}
@@ -109,11 +109,11 @@ export default function PropertiesPanel({ onNavigateToResult }: PropertiesPanelP
           </div>
 
           {/* Actions — only delete, no cart */}
-          <div className="p-3 flex flex-col gap-2">
+          <div className="sticky bottom-0 z-10 p-3 flex flex-col gap-2 bg-white border-t border-stone-100">
             <Button
               variant="danger"
-              size="sm"
-              className="w-full text-xs gap-1.5"
+              size="md"
+              className="w-full min-h-11 text-sm gap-1.5"
               onClick={() => removeItem(selected.id)}
             >
               <Trash2 size={13} /> Hapus dari Ruangan

@@ -689,7 +689,7 @@ export default function Canvas3D() {
           // Requirement 12.1: Use WebGL2 when available for better performance
           ...(rendererSettings.gl2 ? { context: undefined } : {})
         }}
-        style={{ background: isNight ? '#0D1020' : '#E8E5E0' }}
+        style={{ background: isNight ? '#0D1020' : '#E8E5E0', touchAction: 'none' }}
         onCreated={(state) => {
           console.log('[Canvas3D] Canvas created successfully', {
             gl: state.gl.capabilities,
